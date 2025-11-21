@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Carousel Control",
+  "version": "3.0",
+  "description": "Take control of any image carousel: Fullscreen, Zoom, Pan, and Freeze animations.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "all_frames": true
+    }
+  ]
+}

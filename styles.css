@@ -1,0 +1,150 @@
+/* The Overlay Background */
+#cz-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+#cz-overlay:fullscreen {
+  background: black;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Container for the image transforms */
+.cz-img-container {
+  transform-origin: center center; 
+  cursor: grab;
+  /* No transition on the container to ensure instant response to mouse */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; 
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cz-fullscreen-img {
+  /* Default styles - JS will override specific width/height before insertion */
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  pointer-events: none;
+  /* Crisp rendering */
+  image-rendering: -webkit-optimize-contrast;
+  /* Ensure no layout shift defaults */
+  display: block;
+}
+
+/* --- UI BUTTONS --- */
+.cz-top-btns {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483648;
+  display: flex;
+  gap: 10px;
+}
+
+.cz-icon-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.cz-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: black;
+  transform: scale(1.1);
+}
+
+.cz-close-btn {
+  font-size: 28px;
+  font-weight: bold;
+  padding-bottom: 4px;
+}
+
+/* --- NAVIGATION BUTTONS --- */
+.cz-nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent; /* Cleaner look */
+  color: rgba(255, 255, 255, 0.5);
+  border: none;
+  font-size: 60px; /* Larger, thinner */
+  padding: 40px 20px;
+  cursor: pointer;
+  z-index: 2147483648;
+  transition: all 0.2s ease;
+  user-select: none;
+  outline: none;
+}
+
+.cz-nav-btn:hover {
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.cz-prev { left: 10px; }
+.cz-next { right: 10px; }
+
+@media (max-width: 600px) {
+  .cz-nav-btn { padding: 10px 5px; font-size: 30px; }
+}
+
+/* --- LOADING SPINNER --- */
+/* Subtle spinner that appears over the OLD image while NEW one loads */
+.cz-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid white;
+  animation: cz-spin 1s linear infinite;
+  transform: translate(-50%, -50%);
+  z-index: 2147483649;
+  display: none; /* Hidden by default */
+  pointer-events: none;
+}
+
+@keyframes cz-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Freeze Animations */
+body.cz-freeze-animations * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+body.cz-freeze-animations {
+  overflow: hidden !important;
+}
